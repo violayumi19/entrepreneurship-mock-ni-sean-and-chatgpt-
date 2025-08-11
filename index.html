@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HI A10 goodluck sa pagrereview</title>
+<style>
+body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+h1 { text-align: center; }
+.question { margin: 15px 0; background: white; padding: 10px; border-radius: 5px; }
+.correct { color: green; font-weight: bold; }
+.incorrect { color: red; font-weight: bold; }
+button { padding: 10px 20px; margin-top: 20px; cursor: pointer; }
+.result { font-weight: bold; font-size: 18px; margin-top: 20px; text-align:center; }
+</style>
+</head>
+<body>
+<h1>Entrepreneurship Quiz</h1>
+<form id="quizForm">
+<div id="quizContainer"></div>
+<div style="text-align:center;">
+    <button type="button" onclick="checkAnswers()">Submit</button>
+</div>
+</form>
+<div class="result" id="result"></div>
+
+<script>
+const quiz = [
+    // Multiple Choice
+    {q:"Which of the following is NOT a relevance of entrepreneurship?",type:"mc",options:["Development of Managerial Capabilities","Creation of Organizations","Increasing unemployment","Means of Economic Development"],answer:"Increasing unemployment"},
+    {q:"The word 'entreprendre' means:",type:"mc",options:["To innovate","To undertake","To manage","To sell"],answer:"To undertake"},
+    {q:"Which is a personality factor in entrepreneurship?",type:"mc",options:["Profit potential","Perseverance","Creditors","Price skimming"],answer:"Perseverance"},
+    {q:"Which is NOT an environmental factor in entrepreneurship?",type:"mc",options:["Climate","Wildlife","Initiative","Political forces"],answer:"Initiative"},
+    {q:"Which of the following is a core competency of entrepreneurship?",type:"mc",options:["Initiative","Risk bearing","Supplier relationship","Penetration pricing"],answer:"Risk bearing"},
+    {q:"Which is a job opportunity for entrepreneurs?",type:"mc",options:["Business Consultant","Astronaut","Mechanic","Fisherman"],answer:"Business Consultant"},
+    {q:"Entrepreneurial Mind Frame is:",type:"mc",options:["Passion and drive to take risks","Seeing opportunities instead of problems","Trusting instincts in decision making","Selling products to customers"],answer:"Seeing opportunities instead of problems"},
+    {q:"Entrepreneurial Gut Game refers to:",type:"mc",options:["Playing business simulation games","Passion in pursuing business","Intuition in decision-making","Risk management"],answer:"Intuition in decision-making"},
+    {q:"Entrepreneurial Heart Flame means:",type:"mc",options:["Caring for employees","Passion and drive to pursue business despite risks","Calculating costs","Selling products"],answer:"Passion and drive to pursue business despite risks"},
+    {q:"Which is NOT part of the physical environment?",type:"mc",options:["Climate","Natural resources","Competitors","Wildlife"],answer:"Competitors"},
+    {q:"Which is a societal environment factor?",type:"mc",options:["Political forces","Suppliers","Competitors","Employees"],answer:"Political forces"},
+    {q:"Which is NOT in the industry environment?",type:"mc",options:["Government","Wildlife","Customers","Creditors"],answer:"Wildlife"},
+    {q:"Who is part of the Five Forces of Competition Model?",type:"mc",options:["Buyers","Politicians","Scientists","Farmers"],answer:"Buyers"},
+    {q:"The statement summarizing why consumers should buy a product is called:",type:"mc",options:["Unique Selling Proposition","Value Proposition","Brand slogan","Product description"],answer:"Value Proposition"},
+    {q:"Selling method that focuses on how you sell your product is called:",type:"mc",options:["Value Proposition","Unique Selling Proposition","Brand promise","Service requirement"],answer:"Unique Selling Proposition"},
+    {q:"Which is NOT a market segmentation type?",type:"mc",options:["Geographic","Demographic","Technological","Behavioral"],answer:"Technological"},
+    {q:"Service requirement is:",type:"mc",options:["Tangible and visible","Intangible but felt","Free","Sold in bulk"],answer:"Intangible but felt"},
+    {q:"Tangible things that can be seen by the customer are:",type:"mc",options:["Service requirements","Output requirements","Hidden features","Brand values"],answer:"Output requirements"},
+    {q:"Marketing is:",type:"mc",options:["Making advertisements","Satisfying customers’ needs, wants, and expectations continuously","Selling at low prices","Offering free samples"],answer:"Satisfying customers’ needs, wants, and expectations continuously"},
+    {q:"Which is NOT a pricing strategy?",type:"mc",options:["Premium pricing","Price skimming","Bundle pricing","Risk pricing"],answer:"Risk pricing"},
+    {q:"Premium pricing is used when:",type:"mc",options:["You want to sell at lower prices on launch","You have unique goods and set higher prices","You sell multiple products for a lower rate","You want to trigger emotions to buy"],answer:"You have unique goods and set higher prices"},
+    {q:"Which strategy sets a high introductory price at launch?",type:"mc",options:["Premium pricing","Penetration pricing","Price skimming","Bundle pricing"],answer:"Price skimming"},
+    {q:"Which pricing method sells multiple products for a lower rate?",type:"mc",options:["Bundle pricing","Charm pricing","Premium pricing","Penetration pricing"],answer:"Bundle pricing"},
+    {q:"Charm pricing means:",type:"mc",options:["Selling with a free gift","Reducing the price slightly to look cheaper","Setting high prices to look premium","Offering bundle deals"],answer:"Reducing the price slightly to look cheaper"},
+    {q:"BOGOF means:",type:"mc",options:["Buy one get one free","Buy only good offers fast","Big offers, great options free","Bonus on good order form"],answer:"Buy one get one free"},
+    {q:"A game that’s free but charges for extra features uses:",type:"mc",options:["Charm pricing","Freemium pricing","Premium pricing","Price skimming"],answer:"Freemium pricing"},
+    {q:"Which is NOT part of the 7Ps of marketing?",type:"mc",options:["Packaging","People","Promotion","Potential"],answer:"Potential"},
+    {q:"Positioning in marketing refers to:",type:"mc",options:["How the product is placed physically on a shelf","The perception of the product in the customer’s mind","The number of branches a store has","How employees are trained"],answer:"The perception of the product in the customer’s mind"},
+    {q:"Which of the following is a psychological pricing strategy?",type:"mc",options:["Bundle pricing","Penetration pricing","BOGOF","Premium pricing"],answer:"BOGOF"},
+    {q:"Which segmentation focuses on customer lifestyles and values?",type:"mc",options:["Geographic","Demographic","Psychological","Behavioral"],answer:"Psychological"},
+
+    // True or False
+    {q:"Entrepreneurship improves the standard of living.",type:"tf",answer:"T"},
+    {q:"Risk bearing is an environmental factor in entrepreneurship.",type:"tf",answer:"F"},
+    {q:"Competitors are part of the societal environment.",type:"tf",answer:"F"},
+    {q:"Value Proposition explains why a customer should buy a product.",type:"tf",answer:"T"},
+    {q:"Output requirement is intangible.",type:"tf",answer:"F"},
+    {q:"Marketing is only about selling products.",type:"tf",answer:"F"},
+    {q:"Penetration pricing means offering lower prices at launch.",type:"tf",answer:"T"},
+    {q:"The 7Ps include Product, Price, and Place.",type:"tf",answer:"T"},
+    {q:"Freemium pricing is when a product is free forever with no charges.",type:"tf",answer:"F"},
+    {q:"Demographic segmentation includes age, gender, and income.",type:"tf",answer:"T"},
+
+    // Identification
+    {q:"The way an entrepreneur thinks, seeing opportunities instead of problems.",type:"id",answer:"Entrepreneurial Mind Frame"},
+    {q:"Intuition in decision-making based on experience.",type:"id",answer:"Entrepreneurial Gut Game"},
+    {q:"Passion and drive to pursue business despite risks.",type:"id",answer:"Entrepreneurial Heart Flame"},
+    {q:"Selling multiple products for a lower rate.",type:"id",answer:"Bundle Pricing"},
+    {q:"Pricing strategy triggered by emotions rather than logic.",type:"id",answer:"Psychology Pricing"},
+
+    // Enumeration
+    {q:"Enumerate the personality factors of entrepreneurship.",type:"enum",answer:["Initiative","Proactive","Problem Solver","Perseverance","Persuasion","A Planner","Risk taker"]},
+    {q:"Enumerate the core competencies of entrepreneurship.",type:"enum",answer:["Economic and Dynamic Activity","Innovative","Profit potential","Risk bearing"]},
+    {q:"Enumerate the Five Forces of Competition Model.",type:"enum",answer:["Buyers","Potential New Entrants","Rivalry among existing firms","Substitute products","Suppliers"]},
+    {q:"Enumerate the types of market segmentation.",type:"enum",answer:["Geographic","Demographic","Psychological","Behavioral"]},
+    {q:"Enumerate the 7Ps of marketing.",type:"enum",answer:["Product","Price","Promotions","Place","Packaging","Positioning","People"]}
+];
+
+function renderQuiz(){
+    const container = document.getElementById("quizContainer");
+    quiz.forEach((item,i)=>{
+        let html = `<div class="question" id="q${i}"><p>${i+1}. ${item.q}</p>`;
+        if(item.type=="mc"){
+            item.options.forEach(opt=>{
+                html += `<label><input type="radio" name="q${i}" value="${opt}"> ${opt}</label><br>`;
+            });
+        } else if(item.type=="tf"){
+            html += `<label><input type="radio" name="q${i}" value="T"> True</label><br>`;
+            html += `<label><input type="radio" name="q${i}" value="F"> False</label><br>`;
+        } else if(item.type=="id"){
+            html += `<input type="text" name="q${i}" placeholder="Your answer here">`;
+        } else if(item.type=="enum"){
+            html += `<textarea name="q${i}" rows="2" cols="50" placeholder="Separate answers with commas"></textarea>`;
+        }
+        container.innerHTML += html + "</div>";
+    });
+}
+
+function checkAnswers(){
+    let score = 0;
+    quiz.forEach((item,i)=>{
+        const questionDiv = document.getElementById(`q${i}`);
+        let userAnswer = "";
+        let correct = false;
+
+        if(item.type=="mc" || item.type=="tf"){
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if(selected){
+                userAnswer = selected.value.trim();
+                correct = (userAnswer.toLowerCase() === item.answer.toLowerCase());
+            }
+        } else if(item.type=="id"){
+            userAnswer = document.querySelector(`input[name="q${i}"]`).value.trim();
+            correct = (userAnswer.toLowerCase() === item.answer.toLowerCase());
+        } else if(item.type=="enum"){
+            const val = document.querySelector(`textarea[name="q${i}"]`).value.split(",").map(v=>v.trim().toLowerCase());
+            const correctList = item.answer.map(v=>v.trim().toLowerCase());
+            correct = correctList.every(c=>val.includes(c));
+            userAnswer = val.join(", ");
+        }
+
+        if(correct) {
+            score++;
+            questionDiv.innerHTML += `<p class='correct'>✅ Correct</p>`;
+        } else {
+            questionDiv.innerHTML += `<p class='incorrect'>❌ Incorrect. Correct answer: ${Array.isArray(item.answer) ? item.answer.join(", ") : item.answer}</p>`;
+        }
+    });
+    document.getElementById("result").innerHTML = `You got <b>${score}</b> out of <b>${quiz.length}</b> correct!`;
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
