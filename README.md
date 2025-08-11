@@ -1,0 +1,1 @@
+# entrepreneurship-mock-ni-sean-and-chatgpt-
